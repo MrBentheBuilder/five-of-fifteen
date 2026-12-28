@@ -1,0 +1,16 @@
+start-index 0 completed id 284016 at 175.1829ms
+start-index 2000 completed id 286016 at 4.0514453s
+start-index 4000 completed id 288016 at 7.5008331s
+start-index 6000 completed id 290016 at 9.7384063s
+start-index 8000 completed id 292016 at 12.0091626s
+start-index 10000 completed id 294016 at 13.9410008s
+start-index 12000 completed id 296016 at 16.1726553s
+start-index 14000 completed id 298016 at 17.5583608s
+n 9 trials 3708863 kept 2693323 hits 800996 tested 1892327 writes 1892327
+n 10 trials 24420462 kept 8359839 hits 1049116 tested 7310723 writes 7310723
+n 11 trials 31298161 kept 10233947 hits 1914117 tested 8319830 writes 8319830
+n 12 trials 82376231 kept 30494813 hits 2788944 tested 27705869 writes 27705869
+n 13 trials 1662566 kept 563888 hits 52902 tested 510986 writes 510986
+n 14 trials 581076 kept 149845 hits 17592 tested 132253 writes 132253
+n 15 trials 0 kept 0 hits 0 tested 0 writes 0
+FINISHED policy 1 goal 15 rows 16000 of 16000 loaded 872591 stored 16384 time 21.3880546s

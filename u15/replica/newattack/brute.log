@@ -1,0 +1,10 @@
+alt.rs 93444607dfd153e1ae74e351a3b2859f74afbe50382ba4e9d20ce7993ac4a11e
+n=8 triples=46656 schedulable=21632 successes=374
+fresh high insertions 244
+n=9 triples=79507 schedulable=37079 successes=17
+n=10 triples=125000 schedulable=60504 successes=6
+n=11 triples=185193 schedulable=86353 successes=23
+n=12 triples=262144 schedulable=119968 successes=18
+n=13 triples=357911 schedulable=164003 successes=26
+n=14 triples=474552 schedulable=220200 successes=0
+PASS

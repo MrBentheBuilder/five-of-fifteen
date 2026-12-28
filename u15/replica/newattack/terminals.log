@@ -1,0 +1,3 @@
+MASK=240 {1: 44015, 2: 611723, 3: 653535, 4: 24413} 1333686 8bae9eeb89b19c8f0fa2fef9e68d6b8b05a401fe8e013423a6f05336ae3ee914
+PASS n 14 size 32 depth 12 checked 16384
+PASS n 15 size 36 depth 15 checked 32768

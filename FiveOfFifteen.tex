@@ -1,0 +1,250 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.91in,bottom=0.95in,headheight=16pt]{geometry}
+\usepackage{amsmath,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{teal}{HTML}{006861}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Selecting the largest five of fifteen inputs requires 36 comparators},pdfauthor={MrBentheBuilder}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}COMPARATOR NETWORKS}
+\fancyhead[R]{\small\sffamily\color{ink}Unordered selection on fifteen inputs}
+\fancyfoot[L]{\small\sffamily\color{ink}MrBentheBuilder\quad / \quad 28 December 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\large\color{ink}\sffamily\bfseries #1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{teal}\sffamily\bfseries #1\par}}
+\newcommand{\claim}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\finish}{\hfill{\color{teal}\rule{5pt}{5pt}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\rank}{\operatorname{wt}}
+\raggedbottom
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+Selecting the largest five of fifteen inputs\\requires 36 comparators\par}
+{\large\sffamily MrBentheBuilder\par}
+{\color{teal}\sffamily Independent Researcher\par}
+\smallskip
+\claim{Abstract.} A fixed comparator network placing the five largest of fifteen values on five prescribed outputs, in any order, has at least 36 gates. This matches a known upper bound. I exclude size 35 by showing that a solution would reduce by seven path deletions to an optimal four-of-eight selector. Exceptional cases in this reduction are decided by finite counts and explicit extensions. An invariant choice of deletion makes a reverse search over 1,333,686 initial graphs feasible. Two implementations carry out the search. Reversing the value order gives the same optimum for selecting ten of fifteen.
+
+\sect{1\quad Model and result}
+Write $U_t(n)$ for the least number of compare-exchange gates on $n$ lines placing the largest $t$ values on a fixed set of $t$ lines. There is no auxiliary storage. The sequence is independent of the data. Neither part needs to be sorted. A gate $i{:}j$ sends the lower value to $i$ and the higher to $j$. I allow either orientation. One can exchange the two names after a gate and carry the permutation forward to the outputs.
+
+\claim{Theorem 1.} $U_5(15)=U_{10}(15)=36$.
+
+Oliveira [1, Table 1] gives $35\le U_5(15)\le36$. The earlier note [3] establishes $U_5(14)=32$ and excludes size 35 at fifteen inputs within a class that processes pair minima separately. Here the lower bound has no pairing or depth assumption. The work is in excluding a network just one gate smaller than the following witness from [3]. Wires run from 0 to 14. The last five are selected. Read the list by rows, with line breaks for space.
+\begin{verbatim}
+ 0:3    1:10   2:11   5:6    7:12   8:13   9:14   1:2    0:2
+ 0:1    5:7    8:9    7:9    5:8    7:8    1:9    2:8   13:14
+ 4:13  12:14   6:8    4:6    3:9    3:12  10:11   6:12   8:14
+11:12   3:10  11:13   9:13   8:9    6:10   9:11   8:9    9:10
+\end{verbatim}
+On all $2^{15}=32{,}768$ binary inputs the selected population is $\min(5,\rank(x))$. Thresholding commutes with each gate, so a misplaced strictly larger value would also give a binary failure. This proves the upper bound. Its depth is 15. Depth optimality is a separate question.
+
+\sub{Proof outline}
+A hypothetical solution must allow a chain of extreme-path deletions through the sizes
+\[
+ (15,35)\to(14,32)\to(13,29)\to(12,26)\to(11,23)\to(10,20)\to(9,17)\to(8,14),
+\]
+where each pair records width and size. Only the last deletion changes the target, from five to four. I first justify the available choices at every step and then reverse one invariant choice of chain. No assumption is made that the seven paths are disjoint in the original network.
+
+\newpage
+\sect{2\quad What a size-35 network would have to do}
+\sub{The target slice}
+A binary comparator is AND on the lower exit and OR on the higher. It is monotone and preserves population. A $t$-selector therefore has a common image on the slice of inputs of weight $t$, namely the characteristic vector of the selected outputs. Conversely, any common image on that slice suffices. Pad a smaller input with ones or trim a larger one to obtain a comparable input of weight $t$, then use monotonicity. This also proves that a common image determines the selected exits uniquely.
+
+A shortest selector has both mixed orientations $01$ and $10$ at the inputs of every gate on that slice. Otherwise the gate acts as a fixed permutation and can be bypassed, carrying the permutation forward. In particular, once a line is constant it cannot be used again. Every raw input must be used, since it varies on the slice.
+
+\sub{Extreme paths and the size budget}
+A low path follows lower exits from a raw input and a high path follows higher exits. Its length counts contacts with gates. Fix its origin to zero for a low path, or one for a high path. Every contact can be bypassed by continuing the other operand through the opposite exit. The fixed bit ends on the unselected or selected side, respectively, by testing the target slice. Thus deletion of a low path preserves $t$, and deletion of a high path reduces $t$ by one [1, Lemma 9]. Equal values cause no ambiguity.
+
+I use the finite lower bounds $U_4(k)\ge 3k-10$ for $8\le k\le14$ from Tomar [2] and Oliveira [1, Theorem 4]. Sections 4 and 6 verify the eight-input requirements directly. Duality gives $U_5(9)=U_4(9)$. For $10\le n\le15$, the first-reuse argument of [1, Corollary 2] gives
+\[
+ U_5(n)\ \ge\ 3+\min\{U_5(n-1),U_4(n-1)\}\ \ge\ 3n-10 .
+\]
+Indeed the first gate to reuse a line has at least one operand from a gate on two raw inputs. Follow the exit of the same kind at both gates. It depends on at most four inputs. It must be used again, since all those inputs can be set either entirely high or entirely low on the weight-five slice. This supplies a path of length at least three.
+
+Call a five-selector of size $3n-10$ \emph{tight}. Every low and high path of a tight selector at widths 10 through 15 has length at most three by deletion. A low path of length three reduces it to another tight selector. At width nine the bounds $U_4(8)\ge14$ and $U_5(8)\ge13$ give maximum high and low lengths three and four.
+
+\claim{Difficulty.} First reuse only supplies one of the two kinds of path. A descent by low paths needs a separate argument. Sections 4 through 6 give that argument, including the few widths where the unconditional statement would be false.
+
+\newpage
+\sect{3\quad Exact inverse operations}
+To invert deletion of a low path of length three, add a line $y$ and compare it with three old wire segments in order. At each contact the added line takes the lower exit and the old line takes the higher. A segment runs from a producer gate or raw input to a consumer gate or terminal. An old circuit with $k$ gates has $n+2k$ segments. Changes of names along a deleted path are harmless, so the three contacts capture every inverse up to relabeling.
+
+\sub{Scheduling the contacts}
+For each segment $a$ let $D(a)$ be the set consisting of its producer and all predecessor gates, empty for a raw input. Let $c(a)$ denote its consumer, absent at a terminal. A triple $a_1,a_2,a_3$ of distinct segments is schedulable exactly when
+\[
+ c(a_j)\notin\bigcup_{i<j}D(a_i)\qquad (j=2,3).
+\]
+Necessity follows from precedence. For sufficiency execute the as yet unexecuted members of $D(a_j)$ in old topological order just before contact $j$. Their union is predecessor closed and does not consume the required segment. Execute the remaining old gates at the end. Thus a fixed serialization of the old circuit imposes no extra constraint.
+
+\sub{Testing a low insertion}
+When $y=0$ the old five-selector acts unchanged. This fixes the selected side in the child. When $y=1$, test all old inputs of weight four. The added bit passes old ones. At the first old zero it becomes zero, changes that zero to one and leaves the old circuit alone thereafter. Every row must have a first hit. A contact with the same uninterrupted old segment twice cannot be a first hit the second time and is removable on the whole target slice.
+
+For segment $a$ let $P_a$ be the rows on which its old bit is one and $G_a$ those on which it is zero and raising it sends the additional one to a selected terminal. Initialize $T$ to all rows. For each contact require $T\subseteq P_a\cup G_a$ and replace $T$ by $T\cap P_a$. Accept exactly if all three tests pass and the final $T$ is empty. The old four ones already finish on selected terminals. By monotonicity and conservation a change affects exactly one terminal. Against a zero it propagates upward, against a one downward. This gives the sets $G_a$ by one backward pass after computing the old bits. Before a first hit the old values are unchanged. An alternative is to force the bit on each segment in turn and simulate the remaining gates forward.
+
+\sub{Testing a high insertion}
+At eight inputs the parent selects four. A new high path adds its terminal to the selected side. Its input one case is automatic. For input zero use old weight five and remove the first one encountered. Equivalently complement the old inputs, exchange lower and higher exits at each gate in the same chronological order, and test low insertion using old weight three with the complementary selected side. The two searches use these different descriptions. When a fresh pair is required the first contact must be on a raw segment.
+
+\newpage
+\sect{4\quad Counting the small cases}
+A \emph{fresh pair} compares two previously untouched inputs. Bring all $m$ such gates to the front. They are incomparable and use disjoint pairs. Choose labels so these gates are $0{:}1,2{:}3,\ldots,(2m-2){:}(2m-1)$ in that order. Forbid further fresh pairs. Take the lower numbered wire for each later lower exit, which only fixes names. A normalized circuit fixes the sorted word, so a common image selects the last $t$ wires. I count every serial continuation after normalization, including different legal schedules.
+
+Write $S_n$ for the tight five-selectors with all low paths of length at most two. Write $F_n$ for those with no high path of length three starting at a fresh pair. Only $n=9,10$ are needed for $F_n$. These conditions can be enforced while forming the gates.
+
+\sub{An integer recursion on the target slice}
+A state consists of the remaining budget $b$, the set of distinct remaining binary rows and two depth tags per variable column. Remove constant columns. Each remaining row has the same weight $h$ on the $w$ variable columns. For each kind of path keep either an absent tag or the largest length so far among original paths now at that column. Both kinds start at length zero.
+
+For every unordered pair of columns with both mixed patterns, apply AND and OR and eliminate duplicate rows. Send the low tags to AND and the high tags to OR, taking the maximum of the present tags and adding one for the contact. An empty group stays absent. No gate may exceed its path limits. A variable output at its limit is impossible, since it must be touched again. For $F_n$ charge the two high origins of each initial pair one extra unit against the common high limit three. The maximum of the adjusted lengths enforces every individual constraint even after merging. Untouched inputs are recognizable by their two initial tags.
+
+Sum the child counts, without discarding multiplicity when two choices reach the same state. A single row at zero budget contributes one. A solution with budget to spare contradicts the lower bound and is checked as an error. Cache exact states up to relabeling of the remaining columns. All future choices in this recursion are determined by these data.
+
+\sub{Elementary lower tests}
+Reject when $b<\max(h,w-h)$ or when more than $2^b$ rows remain. A comparator creates at most one constant of each kind from variable inputs and has at most two preimages per row. For any $c$ columns pairwise simultaneously one on some row for each pair, also require
+\[
+ b\ge (w-h)+(c-h).
+\]
+Follow these columns through higher exits. At least $c-h$ mergers are needed to leave at most $h$ carriers. At each merger some row lights both operands, because the tracked bits persist through OR. Its AND is then attainable, so that gate cannot perform one of the $w-h$ necessary reductions in the number of columns ever lit. Apply the complementary test to zeros. A greedy clique suffices for this test.
+
+\newpage
+\sect{5\quad A short-path exclusion and a coverage check}
+\sub{The large cases of $S_n$}
+Here is the only additional pruning needed for $S_{14}$ and $S_{15}$ in the second calculation. It uses threshold counts in the spirit of [2,4]. Choose any input $x$ and fix it to one. Give its line label zero and every other line label one. At each comparator, with labels $a,b$, propagate
+\[
+    \mathrm{lower}\ \gets\ \min(5,a+b),\qquad
+    \mathrm{higher}\ \gets\ \min(a,b).
+\]
+There is one zero, exactly on the high path of $x$. Any label $j\le4$ guarantees a way to light that wire with at most $j$ further ones. For OR take a cheaper witness and for AND take the union, using monotonicity. The labels may overestimate minimum costs.
+
+Exclude the zero carrier and put $k=n-1$. Let $P$ be the sum of the numbers of remaining labels at most $1,2,4$, respectively. Write $s$ for the number of gates so far off the carrier. Then
+\[
+                     W=s-3k+P
+\]
+starts at zero and never decreases. On the carrier the multiset of labels stays fixed. Elsewhere the smaller label persists and the larger grows by at most a factor of two, crossing at most one threshold. At the end only the four other selected outputs can have labels at most four, since any witness can be padded to the target slice. Thus $P\le12$. If the high path has length three, its deletion leaves $3k-10$ gates, so $W\le2$ at every prefix.
+
+For each $x$ test this inequality once its carrier has made three contacts, or has made two and is still variable. In the second case a third contact is forced. The labels need not enter the serial cache. Any suffix solving the same rows with the same tags solves them for the present prefix too, so it must pass this necessary test there. This reasoning also covers reuse when only the representative of a state has been tested.
+
+\sub{Counting the same objects from explicit graphs}
+View gates as vertices with interchangeable inputs and ordered exits. Missing predecessors are raw wires and missing successors are terminals. If $e$ is the number of linear extensions after all $m$ source gates, and $a$ is the number of gate automorphisms preserving the two kinds of exits, the graph contributes
+\[
+                         e\,m!\,(n-2m)!/a
+\]
+normalized serializations. Order the sources, assign the remaining raw labels and order the other gates. The operands within each fresh pair are indistinguishable. Forwarding the smaller label to the lower exit fixes every other choice. Equal serializations identify exactly assignments related by automorphisms. The action is free since it fixes a total gate order only pointwise.
+
+\newpage
+\sect{6\quad Finite results and the descent lemma}
+The checker validates the target slice and path restrictions of each listed circuit. To count $e$, sum recursively over ready gates. To compute $a$, order sources by invariant downstream colors and try all permutations within ties. Given the source images every vertex image is forced by following ordered exits. The number of orders attaining the least graph code is $a$. One checker numbers vertices by traversal, the other by earliest possible layer and predecessor ports. Sum over distinct codes. Equality with Section 4 proves coverage, since each graph contributes a disjoint set of positive size.
+
+{\small\centering
+\begin{tabular}{lrrr}
+\toprule
+Family & Listed circuits & Graph classes & Serializations\\
+\midrule
+Four of eight, 14 gates & 1,333,686 & 1,333,686 & 4,285,650,840\\
+$F_9$ & 7,466,276 & 5,420,023 & 547,418,102,988\\
+$F_{10}$ & 286,871 & 139,134 & 113,787,017,616\\
+$S_{10}$ & 8,620 & 4,043 & 13,868,256\\
+$S_{11}$ & 72 & 9 & 425,088\\
+$S_{12}$ & 429,784 & 53,723 & 23,932,912,800\\
+\bottomrule
+\end{tabular}\par}
+Here the first row uses one representative per class. Other rows may contain different labelings or schedules of the same graph. The serial equalities were checked separately for each $m$. The serial recursion excludes five of eight in at most 12 gates and finds no shorter four-of-eight selector. For these lower tests a shortest solution would use only effective gates. The counts for $S_{13},S_{14},S_{15}$ are zero.
+
+\claim{Lemma 2.} From a tight five-of-fifteen selector, at widths 15 down to 11 one can delete any three-contact low path, with at least one available. At ten one can delete a three-contact low path disjoint in gates from some three-contact high path starting at a fresh pair. At nine any such high path can be deleted, yielding a 14-gate four-of-eight selector.
+
+\claim{Proof.} At widths 13 through 15 use the zero counts above. Starting with each circuit of $S_{10},S_{11},S_{12}$ and $F_{10}$, apply all feasible low insertions from Section 3, with no canonical restriction. None reaches fourteen. The $S_{10}$ starts have 21,434 lifts to eleven and 330,786 to twelve, then none. Neither $S_{11}$ nor $S_{12}$ lifts even once. The $F_{10}$ starts have 1,685,426, then 2,780,028, then 7,340 lifts at successive widths, then none. These counts include repeats. Any such ancestor of a fifteen-input solution would already have the reverse chain to fourteen.
+
+At ten delete some three-contact low path. If the nine-input parent has the desired high, restoring the low cannot touch that high. An old high continues through each added higher exit and would gain a fourth contact. Both members of the fresh pair are protected. Otherwise the parent lies in $F_9$. The 44,605,734 low lifts of its listed circuits include 43,592,808 with a fresh three-contact high. Each of these has a three-contact low disjoint from some such high. All others lie in $F_{10}$. Deleting a disjoint low preserves the high and its fresh pair. The final high deletion gives four of eight as claimed.\finish
+
+\newpage
+\sect{7\quad A canonical reverse search}
+The natural reverse search can construct a single solution in many ways. The next rule selects histories using a construction path in the sense of McKay [5]. Tied choices need no isomorphism test. They may all be explored.
+
+\claim{Lemma 3.} It suffices, globally, to keep insertions whose newly added origin has least score among eligible origins of the child.
+
+\claim{Proof.} Eligibility is as in Lemma 2. Above ten, use the origins of three-contact low paths. At ten require also disjointness from some fresh three-contact high path. At nine use all fresh three-contact high origins. Give terminal segments score zero. At a gate give both incoming segments the same score, calculated from its lower and higher outgoing scores $l,h$. The exact function used for reproducibility is
+\[
+ f(l,h)=\bigl(A(\operatorname{rotl}_{19}(l)\mathbin{\mathrm{xor}}h)+B\bigr)\bmod 2^{64},
+\]
+where $A$ is \code{0x72f8a513a5e569ef} and $B$ is \code{0x36ffa93586a90df7}. Rotation is on 64 bits. The only property needed is invariance of each origin's score under graph isomorphism. This follows by reverse induction. A collision merely creates another tie.
+
+Suppose there is a solution. Choose any least-scoring eligible origin and delete its path. The result already has a chain of extensions to the solution, so the exceptional exclusions in Lemma 2 continue to apply. Iteration gives a four-of-eight graph in the starting list. Inverting this particular descent gives only retained steps. An isomorphism of the parent transports all three segments, the extended graph and the distinguished new origin. Thus any chosen representative of the parent suffices.\finish
+
+\sub{What can be cached}
+Store a negative answer for a graph only after all permitted successors have failed. The next step depends on the present graph and the next added input. There is no need to remember which raw inputs were previously added. A graph with the same ordered exits has the same answer because its target slice identifies its selected terminals. A single negative starting row need not exclude all unrestricted extensions of that particular row.
+
+Both implementations compare exact graph encodings. Hashing selects a slot. An overwrite can cause repeated work. For example, implementation B orders fresh pairs by a structural color, breaking ties arbitrarily, then visits each named gate's low and high successors in order of discovery. Each exit is terminal, a first encounter, or a repeat with a five-bit target. Two bits per exit suffice for the three types with zero for padding. At $k=3n-10\le32$ there are $k-m$ first encounters, $n$ terminals and $k+m-n\le25$ repeats. The code fits in $4k+5(25)\le253$ bits. Read $k$ from the nonzero symbols, recover $m$ by counting first encounters and reconstruct the entire graph in that order.
+
+\newpage
+\sect{8\quad Execution and conclusion}
+The following pseudocode describes the search. In A a nonzero final trial count fails the audit. In B even one such trial stops the run. The roots are all four-of-eight graphs in the first row of Section 6. Each recursive call strictly increases the number of inputs.
+\begin{verbatim}
+ visit(G, n):
+     if a completed negative for G is cached: return
+     for each valid insertion in G:
+         # high with raw first partner at 8, otherwise low
+         form child H with distinguished origin y
+         count the trial at width n+1
+         if n+1 == 15: flag a candidate before testing the score
+         if y is not a least eligible origin of H: continue
+         if n+1 == 15: stop with a witness
+         visit(H, n+1)
+     store a completed negative for G
+\end{verbatim}
+A probe with no possible correct first hit can be omitted from the lists of probes. In a successful triple it would never cause an exchange on a row still seeking a hit, so deleting it would contradict the size bound. A low insertion cannot touch an old three-contact high path. The old high follows the higher exit at every interception, gaining one contact. These tests preserve every valid insertion.
+
+\sub{Work counts}
+Each entry counts occurrences. A trial is a successful insertion before testing the score. An expansion is a retained visit after cache lookup. The two executions use different cache organizations and schedules. The total work can differ even on identical input files.
+
+{\small\centering
+\begin{tabular}{rrrrr}
+\toprule
+&\multicolumn{2}{c}{Search A}&\multicolumn{2}{c}{Search B}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Width & Trials & Expansions & Trials & Expansions\\
+\midrule
+9 & 262,515,327 & 115,797,530 & 262,515,327 & 115,866,504\\
+10 & 1,649,692,684 & 475,049,918 & 1,650,792,919 & 475,839,117\\
+11 & 1,869,480,558 & 477,637,022 & 1,871,456,137 & 487,826,868\\
+12 & 10,497,878,714 & 3,691,570,374 & 11,184,505,074 & 4,015,404,299\\
+13 & 82,568,712 & 25,675,239 & 84,055,850 & 26,216,384\\
+14 & 52,314,584 & 13,125,541 & 54,157,237 & 13,741,695\\
+15 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}\par}
+Search A closed 85 batches with 14 workers, passing a sample of completed negative entries to later batches. Search B used 18 workers, started with an empty table and closed 20,839 blocks. Each covered all 1,333,686 input IDs exactly once. The four starting counts, in order of increasing $m$, are 44,015, 611,723, 653,535 and 24,413.
+
+\claim{Proof of Theorem 1.} By Lemmas 2 and 3 a 35-gate solution would produce at least one successful insertion to width fifteen. The computation finds zero such insertions even before testing the score at fifteen. The lower bound of Section 2 and the witness of Section 1 now give equality. Exchanging higher and lower and reversing the order of values proves the dual statement.\finish
+
+\newpage
+\sect{9\quad Reproduction and limits of the checks}
+The supplement contains source, the starting graphs, compressed exceptional lists, logs and a manifest. Use a fresh extraction, a 64-bit machine, Python 3.10 or later with assertions enabled, and a recent stable Rust compiler. The checks run locally. The first command uses only Python. The middle two run complementary checks. The last runs the full suite.
+\begin{verbatim}
+ python -B verify.py
+ python -B verify.py --ledger --control
+ python -B verify.py --counts --exceptions --first
+ python -B verify.py --full --threads 14
+\end{verbatim}
+The default command verifies hashes, witnesses, recorded counts and coverage. The final command regenerates the counts and extensions and reruns both global searches without importing saved negative results. A log audit by itself cannot certify a lower bound.
+
+\sub{Checks against common failure modes}
+The first search computes wrong-terminal sets backward for high insertion on old weight five. The second uses the complementary weight-three problem and propagates successful sets. A third calculation splices the high contacts into a port graph and schedules by indegree. It checks all 262,515,327 successful fresh insertions on the full weight-five slice of nine wires. The 175,133,534 retained occurrences agree, block by block, with B.
+
+For 24,413 four-pair roots, both searches without caching give identical counts at every width. A second cache-free comparison used 20 blocks selected for reaching fourteen inputs. The two programs agreed separately on all 20 blocks at every width, including 3,685,731 retained fourteen-input visits altogether. An early version of B incorrectly pruned a later probe using the old low depth. An earlier probe can divert that very low path. The control detected the discrepancy. I removed that test before the full run. Two known fourteen-input selectors were recovered along admissible chains. A separate test on one chain tried all ordered triples, including repetitions, and compared successful triples with B.
+
+The two programs share mathematical reductions, conventions and input lists. Their implementations and control calculations were developed with AI assistance, including the use of separate agents for enumeration, boundary counts and adversarial review. AI tools also assisted with proof development and writing. This is a computer-assisted argument, without formal verification or human peer review. The supplementary checks for four-selection run through thirteen inputs. I use Oliveira's four-of-fourteen theorem without repeating that external computation. No priority claim is made.
+
+\sub{References}
+{\small
+[1] M.~V.~Silva Oliveira. \href{https://arxiv.org/abs/2612.27521v1}{A three-comparator step for selection networks and the optimality of the median networks on 10, 11 and 12 inputs}. arXiv:2612.27521v1, 16 December 2026.
+
+[2] T.~S.~Tomar. \href{https://doi.org/10.5281/zenodo.23801189}{Exact sizes of networks that select the three or four largest of $n$ elements}. Zenodo, version 2, 30 October 2026.
+
+[3] MrBentheBuilder. \href{https://doi.org/10.5281/zenodo.25719366}{Selecting five of fourteen in 32 comparators}. Zenodo, 28 December 2026. \href{https://github.com/MrBentheBuilder/five-of-fourteen}{Accompanying networks and code}.
+
+[4] SiliconRaven. \href{https://github.com/SiliconRaven/top-k-networks/blob/305a6eb98a9571ee44e6eddb5c26d8996b05fc14/paper/main.tex}{The exact comparator complexity of unordered four-selection networks}. GitHub, commit 305a6eb, accessed 28 December 2026. See the weight potential.
+
+[5] B.~D.~McKay. \href{https://doi.org/10.1006/jagm.1997.0898}{Isomorph-free exhaustive generation}. Journal of Algorithms 26 (1998), 306--324.\par}
+\end{document}

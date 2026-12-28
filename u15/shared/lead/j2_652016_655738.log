@@ -1,0 +1,10 @@
+start-index 0 completed id 652016 at 134.4579ms
+start-index 2000 completed id 654016 at 2.6992016s
+n 9 trials 784742 kept 502068 hits 152411 tested 349657 writes 349657
+n 10 trials 3960048 kept 1299379 hits 135555 tested 1163824 writes 1163824
+n 11 trials 4933978 kept 1687481 hits 444571 tested 1242910 writes 1242910
+n 12 trials 24800108 kept 9550389 hits 952038 tested 8598351 writes 8598351
+n 13 trials 124743 kept 41705 hits 5307 tested 36398 writes 36398
+n 14 trials 0 kept 0 hits 0 tested 0 writes 0
+n 15 trials 0 kept 0 hits 0 tested 0 writes 0
+FINISHED policy 1 goal 15 rows 3723 of 3723 loaded 1210485 stored 16384 time 4.2572439s

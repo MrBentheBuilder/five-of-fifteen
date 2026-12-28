@@ -1,0 +1,16 @@
+a9m4 inputs/lifts/fresh-disjoint [45337, 726334, 593236] elapsed 973.0865ms
+a9m1 inputs/lifts/fresh-disjoint [485408, 4010964, 3960152] elapsed 11.7275712s
+a9m3 inputs/lifts/fresh-disjoint [2451395, 13452354, 12914323] elapsed 75.6508706s
+a9m2 inputs/lifts/fresh-disjoint [4484136, 26416082, 26125097] elapsed 215.9122289s
+all a9 inputs/lifts/fresh-disjoint [7466276, 44605734, 43592808]
+n10m4 occurrences n=10..13 [7068, 18138, 100692, 0] elapsed 227.1972001s
+n10m5 occurrences n=10..13 [1552, 3296, 230094, 0] elapsed 251.5911368s
+n11m4 occurrences n=10..13 [0, 72, 0, 0] elapsed 251.5960932s
+raw5 occurrences n=10..13 [0, 0, 116456, 0] elapsed 261.9902052s
+raw6 occurrences n=10..13 [0, 0, 313328, 0] elapsed 294.543134s
+a10m1 occurrences n=10..13 [11551, 2370, 0, 0] elapsed 295.2984045s
+a10m2 occurrences n=10..13 [33818, 29546, 126168, 0] elapsed 314.1956043s
+a10m3 occurrences n=10..13 [78200, 222728, 1375366, 7340] elapsed 491.4723893s
+a10m4 occurrences n=10..13 [161750, 1430782, 1278494, 0] elapsed 737.4994146s
+a10m5 occurrences n=10..13 [1552, 0, 0, 0] elapsed 737.5437936s
+PASS
